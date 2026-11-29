@@ -368,7 +368,7 @@ body.no-nav .mini{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom
 .bs-fig{flex:none}
 .bs-fig.zoom{flex:1 1 0;min-height:260px}
 .bs-fig.zoom svg{width:230%;max-width:none}
-.bs-c{fill-opacity:0;stroke:var(--line);stroke-width:2;transition:fill-opacity .6s}
+.bs-c{fill-opacity:0;stroke:var(--line);stroke-width:2;transition:fill-opacity .6s .12s,stroke .2s,stroke-width .2s}
 .bs-c.on{fill-opacity:1;stroke:none}
 .bs-c.cur{stroke:var(--ink);stroke-width:5;stroke-opacity:.75}
 .bs-l{stroke:var(--seal);stroke-width:6;stroke-linecap:round;opacity:.18;transition:opacity .4s}
@@ -2311,7 +2311,8 @@ function bsBuild(){
 function bsSet(n,cur){ // n = 밝힌 글자 수, cur = 지금 읽는 구 표시 여부
   if(n===bs.n&&cur===bs.cur) return; bs.n=n; bs.cur=cur;
   const E=bs.els, k=n>0?Math.floor((n-1)/7):-1, sec=k>=0?bsSec(k):-1;
-  E.c.forEach((el,i)=>{ el.classList.toggle('on',i<n); el.classList.toggle('cur',cur&&Math.floor(i/7)===k); });
+  // 테두리는 지금 읽는 구에서 읽은 글자 + 바로 다음 한 글자까지만 → 꺾인 길을 따라 한 칸씩 앞서 펼쳐지고 색이 뒤따름
+  E.c.forEach((el,i)=>{ el.classList.toggle('on',i<n); el.classList.toggle('cur',cur&&Math.floor(i/7)===k&&i<=n); });
   E.t.forEach((el,i)=>el.classList.toggle('on',i<n));
   E.l.forEach((el,j)=>el.classList.toggle('on',j+1<n));
   E.g.forEach((li,j)=>{ const end=j<BS_SECT.length-1?BS_SECT[j+1].at*7:210; li.classList.toggle('done',n>=end||(j<=sec)); li.classList.toggle('on',cur&&j===sec); });
